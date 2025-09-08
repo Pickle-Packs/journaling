@@ -199,7 +199,7 @@ export default [
             'func-names': ['error', 'always'],
             'func-style': ['error', 'declaration'],
             'guard-for-in': 'error',
-            'id-length': ['error', { min: 3, exceptions: ['x', '_'] }],
+            'id-length': ['error', { min: 3, exceptions: ['x', '_', 'id'] }],
             'max-classes-per-file': ['error', 1],
             'max-depth': ['warn', { max: 3 }],
             'max-nested-callbacks': ['warn', { max: 3 }],
@@ -284,7 +284,7 @@ export default [
             '@typescript-eslint/consistent-indexed-object-style': ['error', 'record'],
             '@typescript-eslint/consistent-type-assertions': [
                 'error',
-                { assertionStyle: 'as', objectLiteralTypeAssertions: 'never' },
+                { assertionStyle: 'as', objectLiteralTypeAssertions: 'allow' },
             ],
             'default-param-last': 'off',
             '@typescript-eslint/default-param-last': 'error',
@@ -455,7 +455,20 @@ export default [
             '@stylistic/no-floating-decimal': 'error',
             '@stylistic/no-multiple-empty-lines': ['error', { max: 1, maxEOF: 0 }],
             '@stylistic/no-multi-spaces': 'error',
-            '@stylistic/object-curly-newline': ['error', { minProperties: 2 }],
+            '@stylistic/object-curly-newline': [
+                'error',
+                {
+                    // keep your existing entries if any:
+                    ObjectExpression: { minProperties: 2 },
+                    ObjectPattern: { multiline: true },
+                    ImportDeclaration: { multiline: true, minProperties: 2 },
+                    ExportDeclaration: { multiline: true, minProperties: 2 },
+
+                    // add these to fix interfaces/types:
+                    TSInterfaceBody: 'always',
+                    TSTypeLiteral: 'always',
+                },
+            ],
             '@stylistic/operator-linebreak': ['error', 'before'],
             '@stylistic/no-mixed-operators': 'error',
             '@stylistic/padded-blocks': ['error', 'never'],

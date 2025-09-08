@@ -34,9 +34,12 @@
     "scripts": {
         "clean": "rimraf dist",
         "lint": "eslint \"src/**/*.ts\"",
+        "test-lint": "eslint \"test/**/*.ts\"",
         "pack": "npm run build && npm pack",
         "sync-version": "npm version from-git --no-git-tag-version",
-        "build": "npm run clean && tsup"
+        "build": "npm run clean && tsup",
+        "test": "vitest",
+        "coverage": "vitest run --coverage"
     },
     "devDependencies": {
         "@eslint/js": "^9.34.0",
@@ -54,6 +57,11 @@
         "tsx": "^4.20.5",
         "typescript": "^5.9.2",
         "typescript-eslint": "^8.42.0",
-        "vitest": "^3.2.4"
+        "vitest": "^3.2.4",
+        "zod": "^4.1.5"
+    },
+    "peerDependencies": {
+        "@pickle-packs/branding": "^1.0.2",
+        "@pickle-packs/nads": "^1.0.6"
     }
 }
